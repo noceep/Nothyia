@@ -1,268 +1,156 @@
-<p align="center">
-  <img src="https://github.com/Rhythia/Client/blob/master/textures/RhythiaSquircle.png?raw=true" alt="Rhythia" width="400"/>
-</p>
+<h1 align="center">Nothyia</h1>
 
-<h3 align="center">A free-to-play rhythm game where you move your mouse across a 3×3 grid.</h3>
+<h3 align="center">An unofficial build of Rhythia with bug fixes and extra features.</h3>
 
 <p align="center">
-  <a href="https://discord.gg/rhythia"><img src="https://img.shields.io/discord/1064060807320702996?label=Discord&logo=discord&logoColor=white&color=5865F2" alt="Discord"></a>
-  <a href="https://godotengine.org/download"><img src="https://img.shields.io/badge/Godot-4.7-%23478CBF?logo=godot-engine&logoColor=white" alt="Godot 4.7">
+  <a href="https://github.com/noceep/Nothyia/releases"><img src="https://img.shields.io/github/v/release/noceep/Nothyia?include_prereleases&label=release" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="AGPL-3.0"></a>
+  <a href="https://godotengine.org/download"><img src="https://img.shields.io/badge/Godot-4.7-%23478CBF?logo=godot-engine&logoColor=white" alt="Godot 4.7"></a>
 </p>
 
 ---
 
-> *"Rhyt-Rhythmia"*
-> — Edward "BTMC" Ling, 2024
-
 > [!CAUTION]
-> **Rhythia is NOT affiliated with CAPO Games, Steam Rhythia, or rhythia.com in any way.** We cannot provide support or assistance for any issues related to those platforms. Please ensure you are downloading the correct client from the links below. We do, however, support any modification of our logos and content in the client source under our [license](LICENSE).
+> **Nothyia is an unofficial for of [Rhythia/Client](https://github.com/Rhythia/Client).** It is not made, supported or endorsed by the Rhythia team, and it is not affiliated with CAPO Games, Steam Rhythia or rhythia.com.
+> **Please don't ask the Rhythia team for help with this build.** Report issues here instead.
 
 ---
 
 ## Table of Contents
-
+- [Table of Contents](#table-of-contents)
 - [About](#about)
-- [Downloading the Game](#downloading-the-game)
-- [Installation](#installation)
-  - [Windows](#windows)
-  - [Linux](#linux)
-  - [Linux Troubleshooting](#linux-troubleshooting)
-- [User Folder](#user-folder)
-- [Getting Maps](#getting-maps)
-- [Development](#development)
-  - [Prerequisites](#prerequisites)
-  - [Project Structure](#project-structure)
+- [What's different](#whats-different)
+- [Download and install](#download-and-install)
+- [Your data](#your-data)
+- [Getting maps](#getting-maps)
+- [Reporting bugs](#reporting-bugs)
+- [Building from source](#building-from-source)
 - [Contributing](#contributing)
+- [Staying in sync with upstream](#staying-in-sync-with-upstream)
+- [License and credits](#license-and-credits)
 
 ---
 
 ## About
 
-**Rhythia** (formerly *Sound Space Plus*) is a free and open-source rhythm game built with **Godot 4.7** and **C#**.
+**Rhythia** (formerly *Sound Space Plus*) is a free and open-source rhythm game where you move your mouse across a 3x3 grid, built with **Godot 4.7** and **C#**.
+
+**Nothyia** is a personal build of that game. It follows the Rhythia Rewrite client and adds fixes and changes that the main project hasn't taken (or hasn't taken yet). Everything that isn't listed in the [changelog](CHANGELOG.md) is exactly how upstream does it.
 
 ---
 
-## Downloading the Game
+## What's different
 
-> [!IMPORTANT]
-> **Do not** clone this repository to play the game. Use the download links below instead.
+The full list is in [CHANGELOG.md](CHANGELOG.md). Right now :
 
-You can view all releases on the [releases page](https://github.com/Rhythia/Client/releases).
-
-| Platform | Download |
-|---|---|
-| **Windows** | [Download](https://github.com/Rhythia/Client/releases/latest/download/windows.zip) |
-| **Linux** | [Download](https://github.com/Rhythia/Client/releases/latest/download/linux.zip) |
-
-You can view the Rewrite source code [here](https://github.com/Rhythia/Client).
-
-> [!NOTE]
-> Please report any bugs found in **#bug-reports** on our [Discord](https://discord.gg/rhythia) server.
-
-## Installation
-
-### Windows
-
-1. Download `windows.zip` for your chosen client above.
-2. Extract the `.zip` file to a folder of your choice.
-3. Run `Rhythia.exe`.
-
-> [!WARNING]
-> You **must** have the [Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe) installed to run the game on Windows!
-
-### Linux
-
-#### GUI File Manager
-
-> [!TIP]
-> The following packages are recommended: `thunar`, `thunar-archive-plugin`
-
-1. Download `linux.zip` for your chosen client above.
-2. Right-click the downloaded file and extract it.
-3. Run `Rhythia.x86_64`.
-
-#### Terminal
-
-> [!WARNING]
-> The `unzip` package is **required**. Install it using your distribution's package manager if you don't have it.
-
-1. Download `linux.zip` for your chosen client above.
-2. Open your terminal and run the following commands:
-   ```bash
-   # Assuming the file is in the Downloads folder
-   cd $HOME/Downloads
-   unzip -d Rhythia linux.zip
-   ```
-3. Move into the extracted folder and run the game:
-   ```bash
-   cd Rhythia
-   ./Rhythia.x86_64
-   ```
-
-### Linux Troubleshooting
-
-If your game doesn't run, make the binary executable from within your Rhythia folder:
-
-```bash
-sudo chmod +x Rhythia.x86_64
-```
-
-> [!NOTE]
-> You need to be a superuser in order to run `sudo`.
-
-Still having issues? Visit the **#support** channel in our [Discord](https://discord.gg/rhythia).
+- **Profile names are checked.** A name Windows can't store as a file (for example `badname?`) is refused with a message. Before, it was saved as your current profile and then broke settings on every launch.
+- **Bad profile names can't break startup.** If `current_profile.txt` contains an invalid name, the game uses `default` instead.
+- **The game can always close.** A failed settings or stats save used to leave the window stuck ("Not responding", music stopped, UI still visible) until you ended the task. Closing now works even if a save fails.
 
 ---
 
-## User Folder
+## Download and install
 
-Your maps, replays, skins, and settings are stored separately from the game installation:
+Builds are on the [Releases page](https://github.com/noceep/Nothyia/releases). Only Windows builds are provided for now. On Linux, [build from source](#building-from-source).
+
+1. Download the '.zip' from the latest release.
+2. Extract it to a folder of your choice.
+3. Run 'Rhythia.exe'.
+
+> [!WARNING]
+> You **must** have the [Visual C++ Redistributable](https://aka.ms/vs/17/release/vc_redist.x64.exe) installed to run the game on Windows.
+
+---
+
+## Your data
+
+Nothyia uses the **same user folder as Rhythia**, so it shares your maps, replays, skins, profiles, and settings with the original game.
 
 | Platform | Path |
 |---|---|
 | **Windows** | `%appdata%\Rhythia` |
 | **Linux** | `~/.local/share/Rhythia` |
 
-You can also access the user folder from within the game via the **User Folder** button on the top bar.
+> [§IMPORTANT]
+> **Back this folder up before using Nothyia for the first time**, and again before trying a new build. Maps, replays and skins are plain files, but profiles, settings and stats can be changed by either game.
 
-> [!NOTE]
-> You can change the user folder location to your desired path in **Settings** → **Other** → **Set User Folder Path**
-
----
-
-## Getting Maps
-
-Maps aren't included in the game by default; they must be downloaded and imported into the client. Maps can be found in the Discord server linked above.
+To keep Nothyia completely separate, set a different folder in **Settings → Other → Set User Folder Path**.
 
 ---
 
-## Development
+## Getting maps
 
-### Prerequisites
+Maps aren't included. Import them into the game by dropping them onto the window, or find them in the [Rhythia Discord](https://discord.gg/rhythia) (the community, not this fork).
+
+---
+
+## Reporting bugs
+
+Open an [issue](https://github.com/noceep/Nothyia/issues) on this repository. Please include:
+
+- your Nothyia version (shown on the main menu),
+- what you did and what you expected,
+- the end of the log file, which is at '%appdata%/Rhythia/logs/godot.log'.
+
+If a bug also happens in the official Rhythia release, it is better reported to the [Rhythia team](https://github.com/Rhythia/Client/issues) as well.
+
+---
+
+## Building from source
 
 | Tool | Version | Notes |
 |---|---|---|
-| [Godot Engine](https://godotengine.org/download) | **4.7** | .NET (C#) build required |
+| [Godot Engine](https://godotengine.org/download) | **4.7.2** | The **.NET (C#)** build is required |
 | [.NET SDK](https://dotnet.microsoft.com/download) | **10.0** | |
-| [Git LFS](https://git-lfs.github.com/) | Latest | Required for large binary assets |
-
-### Project Structure
-
+| [Git LFS](https://git-lfs.github.com/) | Latest | Needed for textures and audio |
+ 
+```bash
+git clone https://github.com/noceep/Nothyia.git
+cd Nothyia
+ 
+# Fetch large files (textures, audio, etc.)
+git lfs install
+git lfs pull
+ 
+# Restore .NET tools
+dotnet tool restore
 ```
-├── fonts/           # Font assets
-├── meshes/          # 3D mesh assets
-├── prefabs/         # Reusable scene prefabs (UI elements, etc.)
-├── scenes/          # Main game scenes (menu, game, results, etc.)
-├── scripts/         # C# source code
-│   ├── database/    # Database / persistence layer
-│   ├── game/        # Core gameplay (attempts, renderers, mods, judgments)
-│   ├── map/         # Map parsing and management
-│   ├── multiplayer/ # Multiplayer lobby and player logic
-│   ├── scenes/      # Scene-specific scripts
-│   ├── shaders/     # Shader code
-│   ├── skinning/    # Skin loading and management
-│   ├── spaces/      # Space-related logic
-│   ├── ui/          # UI components and notifications
-│   └── util/        # Utility / helper classes
-├── sounds/          # Audio assets
-├── textures/        # Texture and image assets
-├── themes/          # Godot UI themes
-└── user/            # Default user data scaffold
-```
-
+ 
+Then open **Godot 4.7.2 (.NET)**, click **Import**, choose `project.godot`, press the **Build** (hammer) button, and run the project with **F5**. To make a Windows export, install the export templates (**Editor → Manage Export Templates**) and use **Project → Export → Windows Desktop**.
+ 
 ---
 
 ## Contributing
 
-We ❤️ developers! Contributions are welcome — whether it's bug fixes, features, documentation, or translations.
-
-> [!WARNING]
-> **Nightly is no longer actively maintained.** This guide is for contributing to the **Rewrite** client. The contribution process is the same, but you'll be working with the [Rewrite repository](https://github.com/Rhythia/Client).
-
-### Required Software
-
-| Software | Notes |
-|---|---|
-| [Godot 4.7 Stable (.NET)](https://godotengine.org/download) | The C# / .NET build is required |
-| [Git](https://git-scm.com/downloads) | Windows: Git for Windows · Linux: `git` package |
-| [GitHub Account](https://github.com/signup) | Needed to fork and open pull requests |
-
-**Optional:** [Visual Studio Code](https://code.visualstudio.com/) with the [godot-tools](https://marketplace.visualstudio.com/items?itemName=geequlim.godot-tools) extension.
-
-### Setting Up Your Workspace
-
-#### 1. Fork the Repository
-
-1. Head to the [Rewrite repository](https://github.com/Rhythia/Client).
-2. Press the **Fork** button and create a fork under your account.
-
-#### 2. Clone Your Fork
-
-Open a terminal and clone your fork into a folder of your choice:
-
-```bash
-# Navigate to your preferred directory
-cd Documents/Rhythia
-
-# Clone your fork (replace YOUR_USERNAME with your GitHub username)
-git clone https://github.com/YOUR_USERNAME/Client.git
-
-cd Client
-
-# Fetch large files (textures, audio, etc.)
-git lfs fetch --all
-git lfs pull
-
-# Restore .NET tools
-dotnet tool restore
-```
-
-#### 3. Open in Godot
-
-1. Open **Godot 4.7 (.NET)**.
-2. Click **Import**.
-3. Browse to your cloned repository folder and select `project.godot`.
-4. Click **Open**.
-
-### Submitting Your Changes
-
-1. **Format** the project:
-   ```bash
-   dotnet format Rhythia.csproj
-   dotnet csharpier format .
-   ```
-
-1. **Stage** any new files you created:
-   ```bash
-   git add ./path/to/your/new/files
-   ```
-
-2. **Commit** and **push** your changes:
-   ```bash
-   git commit -m "Brief description of your change"
-   git push origin indev
-   ```
-
-3. Go to your forked repository on GitHub — you should see a message like *"This branch is 1 commit ahead of Rhythia/Client:indev"*.
-
-4. Click **Contribute → Open pull request**.
-
-5. Ensure your PR is targeting the **`indev`** branch of the main repository.
-
-6. Review your changes, add a clear title and description, then click **Create pull request**.
-
-7. Wait for maintainers to review your code and provide feedback.
-
-### Guidelines
-
-- Follow existing code style and naming conventions.
-- Keep PRs focused — one feature or fix per PR.
-- Test your changes locally before submitting.
-- For large changes, open an issue first to discuss the approach.
-- Understand what you're writing and be able to fix any issues that come up. Do not open vibecoded PRs / issues. State AI usage if you utilized AI for writing code.
+Bug reports, fixes and ideas are welcome.
+ 
+- Make a branch for each change (`fix/...` or `feat/...`) and keep each pull request to one fix or feature.
+- Format your code before committing:
+  ```bash
+  dotnet format Rhythia.csproj
+  dotnet csharpier format .
+  ```
+- Test your change locally and describe how you tested it.
+- Understand the code you submit. **If you used AI to help write it, say so in the pull request.**
+- For large changes, open an issue first.
 
 ---
 
-## License
+## Staying in sync with upstream
 
-Rhythia is licensed under the [GNU Affero General Public License v3.0](LICENSE).
+This fork tracks [Rhythia/Client](https://github.com/Rhythia/Client). Fixes that fit the main project are offered there as pull requests, so they don't have to live only in this fork.
+
+```bash
+git remote add upstream https://github.com/Rhythia/Client.git
+git fetch upstream
+git switch master
+git merge --ff-only upstream/master
+```
+
+---
+
+## License and credits
+ 
+Nothyia is licensed under the [GNU Affero General Public License v3.0](LICENSE), the same license as Rhythia. The full source for every release is in this repository.
+ 
+All credit for the game goes to the [Rhythia contributors](https://github.com/Rhythia/Client/graphs/contributors) and the original Sound Space Plus community. This fork only adds the changes listed in the [changelog](CHANGELOG.md).
