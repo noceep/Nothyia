@@ -1,10 +1,4 @@
-# Put this at .github/workflows/build.yml in YOUR fork.
-# Builds a Windows export on every push to a fork branch and on version tags,
-# and attaches it to a GitHub Release when you push a tag like v0.2.0-yourname.1
-# The file MUST be named windows.zip: the game's updater picks the release file
-# whose name contains the OS name ("Windows"). Tags must look like v0.2.0.1.
-# NOTE: written without being able to run it. Expect to adjust version numbers
-# or the Godot setup action on the first run.
+
 name: Build
 
 on:
