@@ -1,0 +1,62 @@
+# Put this at .github/workflows/build.yml in YOUR fork.
+# Builds a Windows export on every push to a fork branch and on version tags,
+# and attaches it to a GitHub Release when you push a tag like v0.2.0-yourname.1
+# The file MUST be named windows.zip: the game's updater picks the release file
+# whose name contains the OS name ("Windows"). Tags must look like v0.2.0.1.
+# NOTE: written without being able to run it. Expect to adjust version numbers
+# or the Godot setup action on the first run.
+name: Build
+
+on:
+  push:
+    branches: [master, "fix/**", "feat/**"]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # needed to attach files to a release
+
+jobs:
+  windows:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true               # textures and audio are stored with Git LFS
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Read Godot version from the repo
+        id: godot
+        run: echo "version=$(tr -d '[:space:]' < .github/godot_version.txt)" >> "$GITHUB_OUTPUT"
+
+      - uses: chickensoft-games/setup-godot@v2
+        with:
+          version: ${{ steps.godot.outputs.version }}
+          use-dotnet: true
+          include-templates: true  # export templates, needed to build the game
+
+      - name: Restore
+        run: dotnet restore --locked-mode
+
+      - name: Import project
+        run: godot --headless --import || true   # first import often exits non-zero
+
+      - name: Export Windows build
+        run: |
+          mkdir -p build
+          godot --headless --export-release "Windows Desktop" "$PWD/build/windows.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: build/windows.zip
+
+      - name: Attach to release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/windows.zip
+          generate_release_notes: true
