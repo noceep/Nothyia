@@ -71,7 +71,7 @@ Nothyia uses the **same user folder as Rhythia**, so it shares your maps, replay
 | **Windows** | `%appdata%\Rhythia` |
 | **Linux** | `~/.local/share/Rhythia` |
 
-> [§IMPORTANT]
+> [!IMPORTANT]
 > **Back this folder up before using Nothyia for the first time**, and again before trying a new build. Maps, replays and skins are plain files, but profiles, settings and stats can be changed by either game.
 
 To keep Nothyia completely separate, set a different folder in **Settings → Other → Set User Folder Path**.
