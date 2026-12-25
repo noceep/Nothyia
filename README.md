@@ -11,7 +11,7 @@
 ---
 
 > [!CAUTION]
-> **Nothyia is an unofficial for of [Rhythia/Client](https://github.com/Rhythia/Client).** It is not made, supported or endorsed by the Rhythia team, and it is not affiliated with CAPO Games, Steam Rhythia or rhythia.com.
+> **Nothyia is an unofficial build for of [Rhythia/Client](https://github.com/Rhythia/Client).** It is not made, supported or endorsed by the Rhythia team, and it is not affiliated with CAPO Games, Steam Rhythia or rhythia.com.
 > **Please don't ask the Rhythia team for help with this build.** Report issues here instead.
 
 ---
